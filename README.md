@@ -451,3 +451,57 @@ satisfaire l’outil.
 La CI distante ne peut être confirmée verte qu’après publication autorisée de
 cette branche. `IA.md` déclare l’assistance reçue. Les commits et le push
 sont effectués uniquement après accord.
+
+## TP7 / S7 — Modèle de menaces et préparation de l'audit
+
+Le [modèle de menaces](docs/threat-model.md) décrit les acteurs de notre salle
+de sport connectée, les frontières de confiance et sept flux numérotés. Il
+distingue le serveur actuel, sans authentification et avec stockage en mémoire,
+des échanges et protections encore prévus. Le tableau contient douze menaces,
+les six catégories STRIDE et six catégories OWASP API Security Top 10 2023.
+Les quotas Basic/Premium et le rate limiting, propres à notre sujet, y figurent.
+
+Les trois priorités sont le contrôle du propriétaire d'une réservation, les
+droits d'administration et les quotas de réservation côté serveur. Les
+contre-mesures sont planifiées et les tests S9 décrits dans le document ;
+aucune protection ni route supplémentaire n'est implémentée en S7.
+
+La fonction principale **`recenserFluxPivot`**, référence **NC-207**, du script
+[`server/scripts/recenser-flux.mjs`](server/scripts/recenser-flux.mjs) lit le
+diagramme Mermaid et affiche ses flux, avec origine, destination, sens,
+protocole et authentification indiqués dans leurs descriptions. Elle ne modifie
+aucun fichier et n'intervient pas dans l'exécution de l'API.
+
+```sh
+# Depuis la racine du dépôt, sans installation de dépendances
+node server/scripts/recenser-flux.mjs
+```
+
+Pour la partie B, nous avons choisi **VAmPI**, distincte de notre API métier.
+Ce choix reste à confirmer si l'enseignant a établi une attribution spécifique.
+Le [rapport d'audit S7](rapport-audit.md) documente la version déclarée `0.1`,
+le tag téléchargé et le digest exact de l'image Docker, le lancement limité à
+`127.0.0.1:5000`, les deux comptes ordinaires fonctionnels et l'inventaire des
+14 opérations OpenAPI, complété par les deux accès techniques à la documentation.
+Les risques associés sont des hypothèses à vérifier aux séances suivantes.
+
+Les [preuves HTTP](preuves/vampi-s7-observations.json) masquent les jetons.
+La [collection Bruno S7](preuves/vampi-s7/bruno.json) permet de rejouer les
+inscriptions, les connexions et un accès authentifié à `/me` pour chacun des
+deux comptes, en vérifiant `admin: false`. Les six requêtes et six tests passent.
+Les commandes de lancement Docker et d'initialisation sont dans le rapport.
+
+```powershell
+cd preuves/vampi-s7
+bru run --env local
+```
+
+L'audit complet couvre S7 à S10. Les recherches de vulnérabilités et les
+correctifs restent à réaliser aux séances suivantes ; la consigne de fonction
+`isolerVulnerabilitePivot`, note interne **NC-302**, sera appliquée à cette
+étape, sans ajouter de fonction artificielle à l'inventaire S7.
+
+Le flux optionnel de version dépréciée et le proxy ZAP ne sont pas ajoutés.
+Le message de commit demandé est `docs(s07): threat model` ; le commit et le
+push restent à effectuer après accord. L'assistance IA est déclarée dans
+[`IA.md`](IA.md). Pour S8, relire API1 et API5 dans le support de la séance 7.

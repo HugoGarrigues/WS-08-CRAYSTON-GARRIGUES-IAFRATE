@@ -1,0 +1,189 @@
+{
+  "cible": "VAmPI",
+  "image": "erev0s/vampi@sha256:0a5a224b6e14ae7da6a6ea265178ff71286ff903aec74adee98f660bb0e4ca12",
+  "version_declaree": "0.1",
+  "sha256_openapi": "76b07b181769482b832158d8c90ea50aca0de27399beec0047d69caeb870f36b",
+  "phase": "S7 - inventaire et verification des deux comptes, sans exploitation",
+  "observations": [
+    {
+      "horodatage_utc": "2026-12-08T08:34:15.238543+00:00",
+      "requete": {
+        "methode": "GET",
+        "url": "http://127.0.0.1:5000/",
+        "corps": null,
+        "authorization": null
+      },
+      "reponse": {
+        "statut": 200,
+        "content_type": "application/json",
+        "corps": {
+          "message": "VAmPI the Vulnerable API",
+          "help": "VAmPI is a vulnerable on purpose API. It was created in order to evaluate the efficiency of third party tools in identifying vulnerabilities in APIs but it can also be used in learning/teaching purposes.",
+          "vulnerable": 1
+        }
+      }
+    },
+    {
+      "horodatage_utc": "2026-12-08T08:34:15.273372+00:00",
+      "requete": {
+        "methode": "GET",
+        "url": "http://127.0.0.1:5000/openapi.json",
+        "corps": null,
+        "authorization": null
+      },
+      "reponse": {
+        "statut": 200,
+        "content_type": "application/json",
+        "corps": {
+          "info": {
+            "description": "OpenAPI v3 specs for VAmPI",
+            "title": "VAmPI",
+            "version": "0.1"
+          },
+          "openapi": "3.0.1",
+          "operations": 14
+        }
+      }
+    },
+    {
+      "horodatage_utc": "2026-12-08T08:34:15.295485+00:00",
+      "requete": {
+        "methode": "GET",
+        "url": "http://127.0.0.1:5000/ui/",
+        "corps": null,
+        "authorization": null
+      },
+      "reponse": {
+        "statut": 200,
+        "content_type": "text/html; charset=utf-8",
+        "corps": "[HTML Swagger UI]"
+      }
+    },
+    {
+      "horodatage_utc": "2026-12-08T08:34:15.300425+00:00",
+      "requete": {
+        "methode": "POST",
+        "url": "http://127.0.0.1:5000/users/v1/register",
+        "corps": {
+          "username": "tp07_g8_a",
+          "email": "tp07_g8_a@example.test",
+          "password": "[COMPTE DE TEST - voir environnement Bruno local]"
+        },
+        "authorization": null
+      },
+      "reponse": {
+        "statut": 200,
+        "content_type": "application/json",
+        "corps": {
+          "status": "fail",
+          "message": "User already exists. Please Log in."
+        }
+      }
+    },
+    {
+      "horodatage_utc": "2026-12-08T08:34:15.320215+00:00",
+      "requete": {
+        "methode": "POST",
+        "url": "http://127.0.0.1:5000/users/v1/login",
+        "corps": {
+          "username": "tp07_g8_a",
+          "password": "[COMPTE DE TEST - voir environnement Bruno local]"
+        },
+        "authorization": null
+      },
+      "reponse": {
+        "statut": 200,
+        "content_type": "application/json",
+        "corps": {
+          "auth_token": "[MASQUE - jeton temporaire]",
+          "message": "Successfully logged in.",
+          "status": "success"
+        }
+      }
+    },
+    {
+      "horodatage_utc": "2026-12-08T08:34:15.334956+00:00",
+      "requete": {
+        "methode": "GET",
+        "url": "http://127.0.0.1:5000/me",
+        "corps": null,
+        "authorization": "Bearer [MASQUE]"
+      },
+      "reponse": {
+        "statut": 200,
+        "content_type": "application/json",
+        "corps": {
+          "data": {
+            "admin": false,
+            "email": "tp07_g8_a@example.test",
+            "username": "tp07_g8_a"
+          },
+          "status": "success"
+        }
+      }
+    },
+    {
+      "horodatage_utc": "2026-12-08T08:34:15.339079+00:00",
+      "requete": {
+        "methode": "POST",
+        "url": "http://127.0.0.1:5000/users/v1/register",
+        "corps": {
+          "username": "tp07_g8_b",
+          "email": "tp07_g8_b@example.test",
+          "password": "[COMPTE DE TEST - voir environnement Bruno local]"
+        },
+        "authorization": null
+      },
+      "reponse": {
+        "statut": 200,
+        "content_type": "application/json",
+        "corps": {
+          "status": "fail",
+          "message": "User already exists. Please Log in."
+        }
+      }
+    },
+    {
+      "horodatage_utc": "2026-12-08T08:34:15.345634+00:00",
+      "requete": {
+        "methode": "POST",
+        "url": "http://127.0.0.1:5000/users/v1/login",
+        "corps": {
+          "username": "tp07_g8_b",
+          "password": "[COMPTE DE TEST - voir environnement Bruno local]"
+        },
+        "authorization": null
+      },
+      "reponse": {
+        "statut": 200,
+        "content_type": "application/json",
+        "corps": {
+          "auth_token": "[MASQUE - jeton temporaire]",
+          "message": "Successfully logged in.",
+          "status": "success"
+        }
+      }
+    },
+    {
+      "horodatage_utc": "2026-12-08T08:34:15.348811+00:00",
+      "requete": {
+        "methode": "GET",
+        "url": "http://127.0.0.1:5000/me",
+        "corps": null,
+        "authorization": "Bearer [MASQUE]"
+      },
+      "reponse": {
+        "statut": 200,
+        "content_type": "application/json",
+        "corps": {
+          "data": {
+            "admin": false,
+            "email": "tp07_g8_b@example.test",
+            "username": "tp07_g8_b"
+          },
+          "status": "success"
+        }
+      }
+    }
+  ]
+}

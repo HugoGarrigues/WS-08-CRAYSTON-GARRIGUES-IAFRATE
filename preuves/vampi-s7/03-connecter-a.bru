@@ -1,0 +1,34 @@
+meta {
+  name: 03 - Connecter le compte A
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/users/v1/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "username": "{{utilisateurA}}",
+    "password": "{{motDePasseA}}"
+  }
+}
+
+script:post-response {
+  bru.setVar("tokenA", res.getBody().auth_token);
+}
+
+tests {
+  test("A reçoit un jeton après connexion", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().status).to.equal("success");
+    expect(res.getBody().auth_token).to.be.a("string").and.not.empty;
+  });
+}

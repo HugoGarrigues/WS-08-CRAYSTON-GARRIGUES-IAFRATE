@@ -1,0 +1,34 @@
+meta {
+  name: 01 - Inscrire le compte A
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/users/v1/register
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "username": "{{utilisateurA}}",
+    "email": "{{emailA}}",
+    "password": "{{motDePasseA}}"
+  }
+}
+
+tests {
+  test("Le compte A est créé ou existe déjà", function () {
+    expect(res.getStatus()).to.equal(200);
+    const corps = res.getBody();
+    expect(
+      corps.status === "success" ||
+      (corps.status === "fail" && corps.message === "User already exists. Please Log in.")
+    ).to.equal(true);
+  });
+}

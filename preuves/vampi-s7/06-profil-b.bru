@@ -1,0 +1,24 @@
+meta {
+  name: 06 - Requête authentifiée du compte B
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/me
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{tokenB}}
+}
+
+tests {
+  test("B accède à son profil comme utilisateur ordinaire", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().status).to.equal("success");
+    expect(res.getBody().data.username).to.equal(bru.getEnvVar("utilisateurB"));
+    expect(res.getBody().data.admin).to.equal(false);
+  });
+}

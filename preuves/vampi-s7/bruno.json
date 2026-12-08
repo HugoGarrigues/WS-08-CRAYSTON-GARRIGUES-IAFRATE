@@ -1,0 +1,6 @@
+{
+  "version": "1",
+  "name": "TP07 - VAmPI - Deux comptes ordinaires",
+  "type": "collection",
+  "ignore": ["node_modules", ".git"]
+}
